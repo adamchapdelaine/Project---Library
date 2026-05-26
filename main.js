@@ -1,14 +1,27 @@
 const myLibrary = [];
 
-function Book(author, title, pages, isRead) {
-    let id = crypto.randomUUID;
-    this.author = author;
-    this.title = title;
-    this.pages = pages;
-    this.isRead = isRead;
+
+class Book {
+    constructor(author, title, pages, isRead) {
+        this.id = crypto.randomUUID; // default value
+        this.author = author;
+        this.title = title;
+        this.pages = pages;
+        this.isRead = isRead;
+    }
 }
 
-function addBookToLibrary(author, title, pages, isRead) {
-    this.Book(author, title, pages, isRead) = new Book;
-}
+
+function addBookToLibrary() {
+    let author = document.getElementById('title').value;
+    const myBook = new Book(author, title, pages, isRead);
+    myLibrary.push(myBook);
+    console.log(myLibrary);
+} 
+
+
+
+
+
+
 
