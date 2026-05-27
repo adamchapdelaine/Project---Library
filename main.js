@@ -19,7 +19,11 @@ function addBookToLibrary() {
     console.log(myLibrary);
 } 
 
-
+function display() {
+    for (let i = 0; myLibrary.length; i++) {
+        
+    }
+}
 
 
 

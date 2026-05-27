@@ -6,19 +6,39 @@
     <title>Document</title>
 </head>
 <body>
+    
+    <button onclick="toggleForm()">Show Form</button>
 
-    <label for="title">Title:</label>
-    <input type="text" id="title" name="title"><br><br>
-    <label for="author">Author:</label>
-    <input type="text" id="author" name="title"><br><br>
-    <label for="pages">Pages:</label>
-    <input type="text" id="pages" name="pages"><br><br>
-    <label for="isRead">Is Read?:</label>
-    <input type="text" id="isRead" name="isRead"><br><br>
-    <input type="button" onclick="addBookToLibrary()" value="Submit">
+    <div class="form-container"></div>
+        <form id="err_form" style="display: none;">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title"><br><br>
+            <label for="author">Author:</label>
+            <input type="text" id="author" name="title"><br><br>
+            <label for="pages">Pages:</label>
+            <input type="text" id="pages" name="pages"><br><br>
+            <label for="isRead">Is Read?:</label>
+            <input type="text" id="isRead" name="isRead"><br><br>
+            <input type="button" onclick="addBookToLibrary()" value="Submit">
 
 
-    <script src="./main.js"></script>
+            <script src="./main.js"></script>
+        </form>
+     </div>
+     
+     
+    <script>
+        function toggleForm() {
+            var form = document.getElementById("err_form");
+            if (form.style.display === "none") {
+                form.style.display = "block";
+            } else {
+                form.style.display = "none";
+            }
+        }
+    </script> 
+   
+    
 </body>
 </html>
 
