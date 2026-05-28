@@ -9,6 +9,12 @@ class Book {
         this.pages = pages;
         this.isRead = isRead;
     }
+
+    toggleRead() {
+        this.isRead = !this.isRead;
+        
+        display(myLibrary);
+    }
 }
 
 
@@ -16,8 +22,7 @@ function addBookToLibrary() {
     let author = document.getElementById('author').value;
     let title = document.getElementById('title').value;
     let pages = document.getElementById('pages').value;
-    let isRead = document.getElementById('isRead').value;
-    const myBook = new Book(author, title, pages, isRead);
+    const myBook = new Book(author, title, pages);
     myLibrary.push(myBook);
     console.log(myLibrary);
     display(myLibrary);
@@ -37,12 +42,15 @@ function display() {
     const pagesRow = document.getElementById('pages-row');
     const isReadRow = document.getElementById('isRead-row');
     const actionRow = document.getElementById('action-row');
+    const toggleRow = document.getElementById('toggle-row');
     const delBtn = document.querySelector("#delBtn");
+    const readBtn = document.querySelector("#delBtn");
     titleRow.innerHTML = "";
     authorRow.innerHTML = "";
     pagesRow.innerHTML = "";
     isReadRow.innerHTML = "";
     actionRow.innerHTML = "";
+    toggleRow.innerHTML = "";
     
 
     for (let i = 0; i < myLibrary.length; i++) {
@@ -59,21 +67,32 @@ function display() {
 
         
         newCell = isReadRow.insertCell();
-        newCell.textContent = `${myLibrary[i].isRead}`;
+        newCell.textContent = `${myLibrary[i].isRead ? "Read" : "Unread"}`;
 
         newCell = actionRow.insertCell();
 
 
         let delBtn = document.createElement("button");
         delBtn.innerText = "Delete";
+        let readBtn = document.createElement("button");
+        readBtn.innerText = "Read?";
 
         delBtn.id = myLibrary[i].id;
 
         delBtn.addEventListener('click', function() {
-        removeBook(this.id);
+            removeBook(this.id);
         });
 
+        readBtn.id = myLibrary[i].id;
+
+        readBtn.addEventListener('click', function() {
+            const thisBook = myLibrary.findIndex(thisBook => thisBook.id === readBtn.id);
+                myLibrary[thisBook].toggleRead();
+        })
+
+
         actionRow.appendChild(delBtn);
+        toggleRow.appendChild(readBtn);
     }
    
 
