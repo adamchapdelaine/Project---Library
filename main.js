@@ -43,8 +43,6 @@ function display() {
     const isReadRow = document.getElementById('isRead-row');
     const actionRow = document.getElementById('action-row');
     const toggleRow = document.getElementById('toggle-row');
-    const delBtn = document.querySelector("#delBtn");
-    const readBtn = document.querySelector("#delBtn");
     titleRow.innerHTML = "";
     authorRow.innerHTML = "";
     pagesRow.innerHTML = "";
@@ -54,9 +52,11 @@ function display() {
     
 
     for (let i = 0; i < myLibrary.length; i++) {
-        newCell = titleRow.insertCell();
-        newCell.textContent = `${myLibrary[i].title}`;
+        document.createElement('tr')
 
+        newCell = titleRow.insertCell();
+        newCell.outerHTML = `<th>${myLibrary[i].title}</th>`;
+        
         
         newCell = authorRow.insertCell();
         newCell.textContent = `${myLibrary[i].author}`;
@@ -69,8 +69,7 @@ function display() {
         newCell = isReadRow.insertCell();
         newCell.textContent = `${myLibrary[i].isRead ? "Read" : "Unread"}`;
 
-        newCell = actionRow.insertCell();
-
+      
 
         let delBtn = document.createElement("button");
         delBtn.innerText = "Delete";
@@ -90,9 +89,12 @@ function display() {
                 myLibrary[thisBook].toggleRead();
         })
 
+        newCell = actionRow.insertCell();
+        newCell.appendChild(delBtn);
 
-        actionRow.appendChild(delBtn);
-        toggleRow.appendChild(readBtn);
+        newCell = toggleRow.insertCell();
+        newCell.appendChild(readBtn);
+
     }
    
 
