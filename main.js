@@ -23,15 +23,27 @@ function addBookToLibrary() {
     display(myLibrary);
 } 
 
+function removeBook(id) {
+    const index = myLibrary.findIndex(thisBook => thisBook.id === id);
+
+    myLibrary.splice(index, 1)
+    
+    display(myLibrary);
+}
+
 function display() {
     const titleRow = document.getElementById('title-row');
     const authorRow = document.getElementById('author-row');
     const pagesRow = document.getElementById('pages-row');
     const isReadRow = document.getElementById('isRead-row');
+    const actionRow = document.getElementById('action-row');
+    const delBtn = document.querySelector("#delBtn");
     titleRow.innerHTML = "";
     authorRow.innerHTML = "";
     pagesRow.innerHTML = "";
     isReadRow.innerHTML = "";
+    actionRow.innerHTML = "";
+    
 
     for (let i = 0; i < myLibrary.length; i++) {
         newCell = titleRow.insertCell();
@@ -48,7 +60,23 @@ function display() {
         
         newCell = isReadRow.insertCell();
         newCell.textContent = `${myLibrary[i].isRead}`;
+
+        newCell = actionRow.insertCell();
+
+
+        let delBtn = document.createElement("button");
+        delBtn.innerText = "Delete";
+
+        delBtn.id = myLibrary[i].id;
+
+        delBtn.addEventListener('click', function() {
+        removeBook(this.id);
+        });
+
+        actionRow.appendChild(delBtn);
     }
+   
+
 }
 
 
